@@ -1,3 +1,5 @@
+// https://github.com/maiks1989/AtcoderRust/blob/main/src/main.rs
+
 use proconio::{input, marker::Chars};
 
 fn main() {
