@@ -1,0 +1,136 @@
+use proconio::input;
+
+
+-s: [String;h] のとき、二次元配列を取得する
+let s: Vec<Vec<char>> = s.iter().map(|x| x.chars().collect()).collect();
+
+
+-max,min
+use std::cmp::max;
+use std::cmp::min;
+use std::cmp::{max,min};
+
+
+-queue
+use std::collections::VecDeque;
+    let mut q = VecDeque::new();
+    q.push_back(1);
+
+    while let Some(v) = q.pop_front() {
+        println!("{}",v);
+    }
+
+
+-連想配列
+use std::collections::HashMap;
+    let mut map = HashMap::new();
+    // 要素の追加
+    map.insert("hoge", 3);
+    // keyがなければ0を入れる、１を足す
+    *map.entry(key).or_insert(0) += 1;
+
+
+-集合
+use std::collections::HashSet;
+    let mut set = HashSet::new();
+    set.insert(3);
+
+
+-dfs
+fn dfs(v: usize, g: &Vec<Vec<usize>>, visited: &mut Vec<bool>) {
+    visited[v] = true;
+    for &to in &g[v] {
+        if !visited[to] {
+            dfs(to, g, visited);
+        }
+    }
+}
+dfs(0, &g, &mut visited);
+
+
+-bfs
+    let mut q: VecDeque<usize> = VecDeque::new();
+    let mut vis: Vec<bool> = vec![false; n];
+    q.push_back(s);
+    vis[s] = true;
+
+    while let Some(u) = q.pop_front() {
+        for &v in &g[u] {
+            if vis[v] {
+                continue;
+            }
+            vis[v] = true;
+            q.push_back(v);
+        }
+    }
+
+- 文字コード
+let s='a'
+println!("{}",a as usize);
+
+- floor, ceil
+let x:fsize = 3.7;
+println("{}", x.floor());
+println("{}", x.ceil());
+
+
+-swap
+let mut x = String::from("ABC");
+let mut y = String::from("DEF");
+std::mem::swap(&mut x, &mut y);
+
+
+-2次元Next
+    const NEXT: [(isize, isize); 4] = [(-1, 0), (0, 1), (1, 0), (0, -1)];
+
+-キーで並び替え
+a はタプル(x,y)の配列
+a.sort_by(|x, y| x.1.cmp(&y.1));
+-昇順に並び替え
+a.sort_by(|x, y| y.1.cmp(&x.1));
+
+-permutations, combinations
+use itertools::Itertools;
+    for perm in (0..3).permutations(2) {
+        println!("{:?}", perm);
+    }
+    for comb in (0..3).combinations(2) {
+        println!("{:?}", comb);
+    }
+
+-二分探索
+fn bs(v: &Vec<usize>, k: usize) -> isize {
+    let n = v.len() as isize;
+
+    let mut l: isize = -1;
+    let mut r: isize = n;
+
+    while r - l > 1 {
+        let mid: isize = (l + r) / 2;
+        if v[mid as usize] <= k {
+            l = mid;
+        } else {
+            r = mid;
+        }
+    }
+    return l as isize;
+}
+
+
+-優先度付きキュー
+use std::collections::BinaryHeap
+
+# 最大ヒープ
+let mut heap = BinaryHeap::new();
+heap.push(1);
+heap.push(2);
+
+heap.pop();
+heap.peek();
+
+# 最小ヒープ
+use core::cmp::Reverse;
+let mut heap: BinaryHeap<Reverse<usize>> = BinaryHeap::new();
+
+
+- run length encoding
