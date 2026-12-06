@@ -1,19 +1,14 @@
 // https://github.com/maiks1989/AtcoderRust
 
-use proconio::input;
+use proconio::{input, marker::Chars};
 
 fn main() {
     input! {
-        a: f64,
-        b: f64,
+        n: usize,
+        m: usize,
+        s: [Chars;n]
     }
-    let a: f64 = a * 2.54;
+    let mut ans = 0;
 
-    dbg!(a, b);
-
-    if a > b {
-        println!("A");
-    } else {
-        println!("B");
-    }
+    println!("{}", ans);
 }
