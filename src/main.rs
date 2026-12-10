@@ -1,13 +1,15 @@
-// https://github.com/maiks1989/AtcoderRust
-
-use proconio::{input, marker::Chars};
+use proconio::input;
+use std::collections::HashSet;
 
 fn main() {
     input! {
         n: usize,
-        a: [[usize;n];n]
-        s: [Chars; n]
+        m: usize,
+        a: [usize; n],
     }
+
+    let s: HashSet<usize> = a.iter().copied().collect();
+
     let mut ans = 0;
     println!("{}", ans);
 }
