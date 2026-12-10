@@ -1,6 +1,6 @@
 // https://github.com/maiks1989/AtcoderRust
 
-use proconio::{input, marker::Char};
+use proconio::{input, marker::Chars};
 
 fn main() {
     input! {
